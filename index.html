@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IPM SMAM 8 Sukodadi</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{
@@ -13,10 +13,12 @@ margin:0;
 padding:0;
 box-sizing:border-box;
 font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
 }
 
 body{
 background:linear-gradient(135deg,#FFEB3B,#ffffff,#111);
+color:#111;
 overflow-x:hidden;
 }
 
@@ -28,10 +30,11 @@ width:100%;
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:15px 40px;
-background:rgba(255,255,255,0.6);
-backdrop-filter:blur(12px);
+padding:18px 50px;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(15px);
 z-index:1000;
+transition:0.3s;
 }
 
 nav h2{
@@ -43,6 +46,22 @@ margin-left:20px;
 text-decoration:none;
 color:#111;
 font-weight:600;
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:#f9a825;
+left:0;
+bottom:-4px;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
 }
 
 /* HERO */
@@ -57,46 +76,51 @@ padding:20px;
 }
 
 .hero h1{
-font-size:45px;
+font-size:48px;
 margin-bottom:20px;
+animation:fadeUp 1s ease;
 }
 
 .hero p{
 max-width:600px;
 margin-bottom:25px;
+animation:fadeUp 1.3s ease;
 }
 
 .btn{
-padding:12px 24px;
+padding:14px 28px;
 border:none;
-border-radius:10px;
+border-radius:30px;
 background:#111;
 color:#fff;
 cursor:pointer;
-transition:0.3s;
+transition:all 0.4s ease;
+font-weight:600;
 }
 
 .btn:hover{
 background:#f9a825;
+transform:translateY(-4px);
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
 }
 
 /* SECTION */
 .section{
-padding:100px 20px;
-max-width:1100px;
+padding:120px 20px;
+max-width:1200px;
 margin:auto;
 }
 
 /* CARD */
 .card{
-background:rgba(255,255,255,0.9);
-padding:25px;
-border-radius:16px;
-box-shadow:0 10px 30px rgba(0,0,0,0.1);
-margin-bottom:30px;
-transition:0.4s;
+background:rgba(255,255,255,0.95);
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+margin-bottom:40px;
 opacity:0;
-transform:translateY(50px);
+transform:translateY(60px);
+transition:all 0.8s ease;
 }
 
 .card.show{
@@ -104,42 +128,54 @@ opacity:1;
 transform:translateY(0);
 }
 
-/* STATISTIK */
-.stats{
+/* STRUKTUR GRID */
+.struktur-grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-text-align:center;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+margin-top:25px;
 }
 
-.stats div{
+.anggota{
 background:white;
 padding:20px;
-border-radius:12px;
-box-shadow:0 5px 20px rgba(0,0,0,0.1);
+border-radius:18px;
+text-align:center;
+transition:all 0.4s ease;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
 }
 
-.stats h3{
-font-size:30px;
-color:#f9a825;
+.anggota:hover{
+transform:translateY(-10px) scale(1.03);
+background:#f9a825;
+color:white;
+box-shadow:0 12px 30px rgba(0,0,0,0.3);
 }
 
 /* GALERI */
 .gallery{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
+gap:25px;
+margin-top:25px;
 }
 
 .gallery img{
 width:100%;
-border-radius:12px;
+border-radius:18px;
 cursor:pointer;
-transition:0.3s;
+transition:all 0.5s ease;
+opacity:0;
+transform:scale(0.9);
+}
+
+.gallery img.show{
+opacity:1;
+transform:scale(1);
 }
 
 .gallery img:hover{
-transform:scale(1.05);
+transform:scale(1.07);
 }
 
 /* LIGHTBOX */
@@ -149,21 +185,26 @@ top:0;
 left:0;
 width:100%;
 height:100%;
-background:rgba(0,0,0,0.8);
-display:none;
+background:rgba(0,0,0,0.85);
+display:flex;
 justify-content:center;
 align-items:center;
+opacity:0;
+visibility:hidden;
+transition:all 0.4s ease;
 z-index:2000;
+}
+
+.lightbox.active{
+opacity:1;
+visibility:visible;
 }
 
 .lightbox img{
 max-width:90%;
 max-height:80%;
-border-radius:12px;
-}
-
-.lightbox.active{
-display:flex;
+border-radius:20px;
+animation:zoomIn 0.4s ease;
 }
 
 /* FOOTER */
@@ -171,54 +212,56 @@ footer{
 background:#111;
 color:white;
 text-align:center;
-padding:20px;
+padding:25px;
+}
+
+/* ANIMASI */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes zoomIn{
+from{transform:scale(0.7);}
+to{transform:scale(1);}
 }
 
 @media(max-width:768px){
 .hero h1{
-font-size:28px;
+font-size:30px;
 }
 }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
 <h2>IPM SMAM 8</h2>
 <div>
 <a href="#home">Home</a>
-<a href="#stats">Statistik</a>
+<a href="#struktur">Struktur</a>
 <a href="#kegiatan">Kegiatan</a>
-<a href="#berita">Berita</a>
 </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
 <h1>Ikatan Pelajar Muhammadiyah</h1>
-<p>Mewujudkan Pelajar Berkemajuan, Berakhlak, dan Berilmu.</p>
-<button class="btn" onclick="scrollToSection('kegiatan')">Lihat Kegiatan</button>
+<p>Berakhlak • Berilmu • Berorganisasi</p>
+<button class="btn" onclick="scrollToSection('struktur')">Lihat Struktur</button>
 </section>
 
-<!-- STATISTIK -->
-<section class="section" id="stats">
+<!-- STRUKTUR -->
+<section class="section" id="struktur">
 <div class="card">
-<h2>Statistik Organisasi</h2>
-<br>
-<div class="stats">
-<div>
-<h3>35+</h3>
-<p>Anggota Aktif</p>
-</div>
-<div>
-<h3>12</h3>
-<p>Program Kerja</p>
-</div>
-<div>
-<h3>8</h3>
-<p>Kegiatan Tahunan</p>
-</div>
+<h2>Struktur Organisasi 2025/2026</h2>
+
+<div class="struktur-grid">
+<div class="anggota"><h3>Ketua Umum</h3><p>Alfin Sabil Khafifudin</p></div>
+<div class="anggota"><h3>Wakil Ketua</h3><p>Trian Ramadhani</p></div>
+<div class="anggota"><h3>Sekretaris Umum</h3><p>Hayfa Aretha Zizi</p></div>
+<div class="anggota"><h3>Wakil Sekretaris</h3><p>Ayunda Nasihah</p></div>
+<div class="anggota"><h3>Bendahara Umum</h3><p>Ayu Romadhoni</p></div>
+<div class="anggota"><h3>Wakil Bendahara</h3><p>Della Ayu Pramita Sari</p></div>
 </div>
 </div>
 </section>
@@ -226,27 +269,14 @@ font-size:28px;
 <!-- GALERI -->
 <section class="section" id="kegiatan">
 <div class="card">
-<h2>Foto Kegiatan</h2>
-<br>
+<h2>Foto Kegiatan IPM</h2>
+
 <div class="gallery">
 <img src="kegiatan1.jpg" onclick="openLightbox(this.src)">
 <img src="kegiatan2.jpg" onclick="openLightbox(this.src)">
 <img src="kegiatan3.jpg" onclick="openLightbox(this.src)">
 <img src="kegiatan4.jpg" onclick="openLightbox(this.src)">
 </div>
-</div>
-</section>
-
-<!-- BERITA -->
-<section class="section" id="berita">
-<div class="card">
-<h2>Berita Terbaru</h2>
-<br>
-<h3>Pelantikan Pengurus Baru</h3>
-<p>IPM SMAM 8 Sukodadi resmi melantik kepengurusan periode 2025/2026 dengan semangat baru dan visi berkemajuan.</p>
-<br>
-<h3>Kajian Rutin Bulanan</h3>
-<p>Kegiatan kajian Islam dilaksanakan untuk memperkuat keimanan dan ukhuwah antar anggota.</p>
 </div>
 </section>
 
@@ -265,26 +295,33 @@ document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 
 function openLightbox(src){
-document.getElementById('lightbox-img').src = src;
-document.getElementById('lightbox').classList.add('active');
+const lightbox = document.getElementById("lightbox");
+document.getElementById("lightbox-img").src = src;
+lightbox.classList.add("active");
 }
 
 function closeLightbox(){
-document.getElementById('lightbox').classList.remove('active');
+document.getElementById("lightbox").classList.remove("active");
 }
 
-/* Scroll Animation */
-window.addEventListener('scroll', function(){
-document.querySelectorAll('.card').forEach(card=>{
+/* Scroll Reveal */
+window.addEventListener("scroll",function(){
+document.querySelectorAll(".card").forEach(card=>{
 let position = card.getBoundingClientRect().top;
-let screen = window.innerHeight;
-if(position < screen - 100){
-card.classList.add('show');
+let screenHeight = window.innerHeight;
+if(position < screenHeight - 100){
+card.classList.add("show");
 }
+});
+});
+
+/* Galeri Fade In */
+window.addEventListener("load",()=>{
+document.querySelectorAll(".gallery img").forEach((img,i)=>{
+setTimeout(()=>{ img.classList.add("show"); }, i*200);
 });
 });
 </script>
 
 </body>
-  </html>
-  
+</html>
