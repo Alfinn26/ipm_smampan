@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPM SMAM 8 Sukodadi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#FFEB3B,#ffffff,#111);
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav h2{
+font-size:18px;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#111;
+font-weight:600;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:600px;
+margin-bottom:25px;
+}
+
+.btn{
+padding:12px 24px;
+border:none;
+border-radius:10px;
+background:#111;
+color:#fff;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#f9a825;
+}
+
+/* SECTION */
+.section{
+padding:100px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.9);
+padding:25px;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+margin-bottom:30px;
+transition:0.4s;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* STATISTIK */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.stats div{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.stats h3{
+font-size:30px;
+color:#f9a825;
+}
+
+/* GALERI */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* LIGHTBOX */
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:80%;
+border-radius:12px;
+}
+
+.lightbox.active{
+display:flex;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:28px;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h2>IPM SMAM 8</h2>
+<div>
+<a href="#home">Home</a>
+<a href="#stats">Statistik</a>
+<a href="#kegiatan">Kegiatan</a>
+<a href="#berita">Berita</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>Ikatan Pelajar Muhammadiyah</h1>
+<p>Mewujudkan Pelajar Berkemajuan, Berakhlak, dan Berilmu.</p>
+<button class="btn" onclick="scrollToSection('kegiatan')">Lihat Kegiatan</button>
+</section>
+
+<!-- STATISTIK -->
+<section class="section" id="stats">
+<div class="card">
+<h2>Statistik Organisasi</h2>
+<br>
+<div class="stats">
+<div>
+<h3>35+</h3>
+<p>Anggota Aktif</p>
+</div>
+<div>
+<h3>12</h3>
+<p>Program Kerja</p>
+</div>
+<div>
+<h3>8</h3>
+<p>Kegiatan Tahunan</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GALERI -->
+<section class="section" id="kegiatan">
+<div class="card">
+<h2>Foto Kegiatan</h2>
+<br>
+<div class="gallery">
+<img src="kegiatan1.jpg" onclick="openLightbox(this.src)">
+<img src="kegiatan2.jpg" onclick="openLightbox(this.src)">
+<img src="kegiatan3.jpg" onclick="openLightbox(this.src)">
+<img src="kegiatan4.jpg" onclick="openLightbox(this.src)">
+</div>
+</div>
+</section>
+
+<!-- BERITA -->
+<section class="section" id="berita">
+<div class="card">
+<h2>Berita Terbaru</h2>
+<br>
+<h3>Pelantikan Pengurus Baru</h3>
+<p>IPM SMAM 8 Sukodadi resmi melantik kepengurusan periode 2025/2026 dengan semangat baru dan visi berkemajuan.</p>
+<br>
+<h3>Kajian Rutin Bulanan</h3>
+<p>Kegiatan kajian Islam dilaksanakan untuk memperkuat keimanan dan ukhuwah antar anggota.</p>
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-img">
+</div>
+
+<footer>
+© 2025 IPM SMAM 8 Sukodadi • Website Resmi
+</footer>
+
+<script>
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function openLightbox(src){
+document.getElementById('lightbox-img').src = src;
+document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox(){
+document.getElementById('lightbox').classList.remove('active');
+}
+
+/* Scroll Animation */
+window.addEventListener('scroll', function(){
+document.querySelectorAll('.card').forEach(card=>{
+let position = card.getBoundingClientRect().top;
+let screen = window.innerHeight;
+if(position < screen - 100){
+card.classList.add('show');
+}
+});
+});
+</script>
+
+</body>
+  </html>
+  
